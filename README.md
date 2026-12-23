@@ -32,4 +32,11 @@ Clients send `Authorization: Bearer <token>`, an HS256 JWT signed with that secr
 
 `/read` and `/links` use a plain fetch and no browser quota, so prefer them for pages that do not need JavaScript.
 
+## Future features
+
+- **PDF reading, including Arabic.** Not supported today: `/read` returns an error and `/v1/scrape` returns empty content. Tests in December 2026 found that extracting the text layer is not enough for Arabic:
+  - Cloudflare `ai/tomarkdown` and `unpdf` both returned reversed text for an Arabic PDF made by Chrome. `ai/tomarkdown` returned nothing for a scanned one.
+  - An Arabic journal PDF made by Word has a damaged text layer, so `unpdf` and `pdftotext` both read wrong letters (`الصمود` became `الصاألك`). `ai/tomarkdown` was not tested on that file.
+  - Next idea, untested: render each page to an image and have a vision model transcribe it.
+
 Upstream project: MIT licensed, see `LICENSE`. `worker/src/firecrawl` is adapted from [workers-firecrawl](https://github.com/G4brym/workers-firecrawl), also MIT, see `worker/src/firecrawl/LICENSE`.
