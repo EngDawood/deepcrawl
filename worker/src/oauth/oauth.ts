@@ -136,6 +136,9 @@ function consentPage(params: AuthorizeParams, error?: string) {
         `<input type="hidden" name="${name}" value="${escapeHtml(value)}">`,
     )
     .join('');
+  // Shown so the user can spot a link that would send access elsewhere.
+  // URL.host is punycode, which exposes lookalike unicode domains.
+  const destination = escapeHtml(new URL(params.redirectUri).host);
 
   return `<!doctype html>
 <html lang="en">
@@ -148,12 +151,15 @@ body{font-family:system-ui,sans-serif;max-width:24rem;margin:4rem auto;padding:0
 input[type=password]{width:100%;padding:.6rem;margin:.5rem 0 1rem;box-sizing:border-box}
 button{padding:.6rem 1rem;width:100%}
 .error{color:#b00020}
+.destination{font-weight:600;overflow-wrap:anywhere}
 @media(prefers-color-scheme:dark){body{background:#111;color:#eee}}
 </style>
 </head>
 <body>
 <h1>Authorize Deepcrawl</h1>
-<p>An MCP client is requesting access to your Deepcrawl tools. Enter the access password to continue.</p>
+<p>An MCP client is requesting access to your Deepcrawl tools.</p>
+<p>Access will be sent to:<br><span class="destination">${destination}</span></p>
+<p>Only enter the access password if you started this connection and recognize this address.</p>
 ${error ? `<p class="error">${escapeHtml(error)}</p>` : ''}
 <form method="post" action="/oauth/authorize">
 ${hidden}
