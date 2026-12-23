@@ -2,6 +2,7 @@ import { resolveBrandConfigFromEnv } from '@deepcrawl/runtime';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { getRuntimeKey } from 'hono/adapter';
 import { getConnInfo } from 'hono/cloudflare-workers';
+import firecrawl from '@/firecrawl/routes';
 import { createContext } from '@/lib/context';
 import createHonoApp from '@/lib/hono/create-hono-app';
 import { openAPIHandler } from '@/lib/openapi/openapi.handler';
@@ -67,6 +68,9 @@ app.use('/rpc/*', async (c, next) => {
 
 // OAuth for MCP clients (discovery, registration, authorize, token).
 app.route('/', oauth);
+
+// Firecrawl-compatible API (/v1/scrape, /v1/search, /v1/map).
+app.route('/', firecrawl);
 
 // MCP (Streamable HTTP, stateless). Auth runs in the global middleware chain.
 app.all('/mcp', async (c) => {

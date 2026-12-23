@@ -27,6 +27,9 @@ Ask the user for the secret. It lives only in Cloudflare, so an unset `JWT_SECRE
 | `POST /read` | full result object; body `{"url": "...", ...options}` |
 | `GET /links?url=example.com` | links for the page |
 | `POST /links` | links tree; body `{"url": "...", ...options}` |
+| `POST /v1/scrape` | page rendered in a real browser (Firecrawl v1 body: `url`, `formats`, `onlyMainContent`, `waitFor`, `timeout`, `headers`) |
+| `POST /v1/search` | Bing results with page content; body `{"query": "...", "limit": 5}` |
+| `POST /v1/map` | site URLs from the page and `sitemap.xml` |
 | `POST /logs`, `GET /logs`, `GET /logs/export` | activity logs |
 
 ```bash
@@ -35,7 +38,7 @@ curl -H "Authorization: Bearer $TOKEN" "$BASE/read?url=example.com"
 
 ## MCP
 
-`/mcp` serves the API as MCP tools (Streamable HTTP, stateless, same bearer token): `deepcrawl_read_url`, `deepcrawl_extract_links`, `deepcrawl_list_logs`, `deepcrawl_get_log`, `deepcrawl_export_log_response`. The log tools return nothing unless `ENABLE_ACTIVITY_LOGS` is true on the worker. `.mcp.json` registers it from `DEEPCRAWL_TOKEN`. Tokens expire (default 1 hour); pass a TTL in seconds as the second argument to `mint-jwt.mjs` for a longer one.
+`/mcp` serves the API as MCP tools (Streamable HTTP, stateless, same bearer token): `deepcrawl_read_url`, `deepcrawl_extract_links`, `deepcrawl_list_logs`, `deepcrawl_get_log`, `deepcrawl_export_log_response`, `deepcrawl_search_web`, `deepcrawl_scrape_page`, `deepcrawl_map_site`. The last three use a real browser (Browser Rendering quota); try `deepcrawl_read_url` before `deepcrawl_scrape_page`. The log tools return nothing unless `ENABLE_ACTIVITY_LOGS` is true on the worker. `.mcp.json` registers it from `DEEPCRAWL_TOKEN`. Tokens expire (default 1 hour); pass a TTL in seconds as the second argument to `mint-jwt.mjs` for a longer one.
 
 ### Tool options
 
@@ -46,7 +49,7 @@ curl -H "Authorization: Bearer $TOKEN" "$BASE/read?url=example.com"
 
 `deepcrawl_extract_links` accepts `tree`, `treeOptions` (`folderFirst`, `linksOrder`, `extractedLinks`, `subdomainAsRootUrl`, `isPlatformUrl`), `linkExtractionOptions` (`includeExternal`, `includeMedia`, `excludePatterns`, `removeQueryParams`) and the same `metadata`, `metadataOptions`, `cleanedHtml`, `robots`, `sitemapXML` toggles. These schemas are reused from `packages/types` (`worker/src/mcp/options.ts`), so they track the HTTP API.
 
-claude.ai connectors cannot send a static header, so the worker also runs a small OAuth server (`worker/src/oauth/oauth.ts`): add the connector with just the `/mcp` URL, and approve the consent page with `MCP_OAUTH_PASSWORD`. It issues the same JWTs (1 hour access, 30 day refresh) and only allows claude.ai/claude.com and loopback callbacks.
+claude.ai connectors cannot send a static header, so the worker also runs a small OAuth server (`worker/src/oauth/oauth.ts`): add the connector with just the `/mcp` URL, and approve the consent page with `MCP_OAUTH_PASSWORD`. It issues the same JWTs (1 hour access, 30 day refresh) and allows any https callback plus loopback http; the consent page shows the destination host.
 
 ## Options
 
