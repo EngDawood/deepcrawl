@@ -4,7 +4,7 @@ Self-hosted [Deepcrawl](https://github.com/lumpinif/deepcrawl) API worker (`work
 
 ## Layout
 
-- `worker`: the worker. Config is in `wrangler.jsonc` (D1 `DB_V0`, two KV namespaces, `AUTH_MODE=jwt`).
+- `worker`: the worker. Config is in `wrangler.jsonc` (D1 `DB_V0`, two KV namespaces, Browser Rendering `BROWSER`, `AUTH_MODE=jwt`).
 - `packages/*`: shared workspace packages the worker imports.
 
 ## Usage
@@ -25,4 +25,10 @@ cd worker && pnpm exec wrangler secret put JWT_SECRET
 
 Clients send `Authorization: Bearer <token>`, an HS256 JWT signed with that secret and carrying `sub`, `iat` and `exp`.
 
-Upstream project: MIT licensed, see `LICENSE`.
+## Firecrawl-compatible API
+
+`POST /v1/scrape`, `/v1/search` and `/v1/map` accept Firecrawl v1 requests and run in a real browser through Cloudflare Browser Rendering. Point a Firecrawl SDK at this worker and use a JWT as its API key. The same features are MCP tools at `/mcp`: `deepcrawl_scrape_page`, `deepcrawl_search_web`, `deepcrawl_map_site`.
+
+`/read` and `/links` use a plain fetch and no browser quota, so prefer them for pages that do not need JavaScript.
+
+Upstream project: MIT licensed, see `LICENSE`. `worker/src/firecrawl` is adapted from [workers-firecrawl](https://github.com/G4brym/workers-firecrawl), also MIT, see `worker/src/firecrawl/LICENSE`.

@@ -9,6 +9,7 @@ declare namespace Cloudflare {
 		DEEPCRAWL_V0_LINKS_STORE: KVNamespace;
 		DEEPCRAWL_V0_READ_STORE: KVNamespace;
 		DB_V0: D1Database;
+		BROWSER: Fetcher;
 		NEXT_PUBLIC_APP_URL: "https://deepcrawl.dev";
 		BETTER_AUTH_URL: "https://auth.deepcrawl.dev";
 		AUTH_MODE: "better-auth";
@@ -50,6 +51,7 @@ declare namespace Cloudflare {
 		DEEPCRAWL_V0_LINKS_STORE: KVNamespace;
 		DEEPCRAWL_V0_READ_STORE: KVNamespace;
 		DB_V0: D1Database;
+		BROWSER: Fetcher;
 		NEXT_PUBLIC_APP_URL: "https://deepcrawl.dev" | "http://localhost:3000";
 		BETTER_AUTH_URL: "https://auth.deepcrawl.dev" | "http://localhost:8787";
 		AUTH_MODE: "better-auth";
