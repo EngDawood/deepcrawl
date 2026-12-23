@@ -36,7 +36,7 @@ export interface EnvVar {
 //
 // Example (do not re-add):
 // - `ENABLE_ACTIVITY_LOGS` must stay in `worker/wrangler.jsonc`.
-//   Manage it via `packages/runtime/src/vars.ts` and `env/.vars`, then run
+//   Manage it via `worker/packages/runtime/src/vars.ts` and `env/.vars`, then run
 //   `pnpm env:sync:vars` (or `pnpm env:bootstrap`) so Wrangler typegen keeps the
 //   binding typed as `boolean` instead of widening it to `string`.
 export const ENV_VARS: readonly EnvVar[] = [

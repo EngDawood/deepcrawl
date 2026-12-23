@@ -15,7 +15,7 @@ what to ask users for and where to inject it.
 
 ### 1) Env Manifest
 
-File: `packages/runtime/src/env.ts`
+File: `worker/packages/runtime/src/env.ts`
 
 Exports:
 
@@ -33,7 +33,7 @@ Targets are meant to match how the repo actually runs:
 
 ### 2) Auth Mode Helper
 
-File: `packages/runtime/src/auth-mode.ts`
+File: `worker/packages/runtime/src/auth-mode.ts`
 
 Exports:
 
@@ -47,7 +47,7 @@ This is shared by:
 
 ### 3) URL Defaults
 
-File: `packages/runtime/src/urls.ts`
+File: `worker/packages/runtime/src/urls.ts`
 
 Exports:
 

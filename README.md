@@ -5,7 +5,7 @@ Self-hosted [Deepcrawl](https://github.com/lumpinif/deepcrawl) API worker (`work
 ## Layout
 
 - `worker`: the worker. Config is in `wrangler.jsonc` (D1 `DB_V0`, two KV namespaces, Browser Rendering `BROWSER`, `AUTH_MODE=jwt`).
-- `packages/*`: shared workspace packages the worker imports.
+- `worker/packages/*`: workspace libraries the worker imports as `@deepcrawl/*` and bundles.
 - `skills/`: agent skills. `deepcrawl-mcp` for using the MCP tools, `deepcrawl-api` for calling the HTTP API, `deepcrawl-dev` for changing and deploying the code.
 
 ## Usage

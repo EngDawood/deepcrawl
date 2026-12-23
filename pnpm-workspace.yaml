@@ -1,8 +1,8 @@
 packages:
   - "worker"
-  - "packages/*"
-  - "packages/db/db-d1"
-  - "packages/db/db-auth"
+  - "worker/packages/*"
+  - "worker/packages/db/db-d1"
+  - "worker/packages/db/db-auth"
 catalog:
   "@cloudflare/workers-types": ^4.20260207.0
   "@biomejs/biome": ^2.3.14

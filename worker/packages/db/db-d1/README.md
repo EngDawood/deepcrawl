@@ -28,7 +28,7 @@ D1 database package for Deepcrawl data preservation using Cloudflare D1 and Driz
 
 ```bash
 # Navigate to the package directory
-cd packages/db/db-d1
+cd worker/packages/db/db-d1
 
 # Create new D1 database
 pnpm db:create

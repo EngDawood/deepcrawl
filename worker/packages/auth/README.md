@@ -196,7 +196,7 @@ The package is configured for a maximum of 2 concurrent sessions per user. Users
 ## Architecture
 
 ```
-packages/auth/
+worker/packages/auth/
 ├── src/
 │   ├── configs/
 │   │   └── auth.config.ts       # Better Auth configuration

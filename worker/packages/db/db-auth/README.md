@@ -28,7 +28,7 @@ Authentication database package for Deepcrawl using PostgreSQL and Drizzle ORM.
 
 ```bash
 # Navigate to the package directory
-cd packages/db/db-auth
+cd worker/packages/db/db-auth
 
 # Generate database migrations
 pnpm db:generate

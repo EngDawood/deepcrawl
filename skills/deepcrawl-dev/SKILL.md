@@ -1,6 +1,6 @@
 ---
 name: deepcrawl-dev
-description: Change, verify and deploy the deepcrawl worker's code. Use when editing worker/ or packages/*, adding an endpoint or MCP tool, running it locally, or deploying, migrating or setting secrets on Cloudflare.
+description: Change, verify and deploy the deepcrawl worker's code. Use when editing worker/, adding an endpoint or MCP tool, running it locally, or deploying, migrating or setting secrets on Cloudflare.
 ---
 
 # Deepcrawl dev
@@ -10,20 +10,20 @@ Commands live in `package.json` scripts. This file holds what they don't say.
 ## Layout
 
 - `worker/src/routers/<area>/`: oRPC handlers. `routers/index.ts` is the route table.
-- `packages/`: workspace libraries the worker imports as `@deepcrawl/*`. They are bundled into it and never deployed alone.
+- `worker/packages/`: workspace libraries the worker imports as `@deepcrawl/*`. They are bundled into it and never deployed alone.
   - `types`: zod schemas and types shared by contracts, handlers and MCP tools.
   - `contracts`: one oRPC contract per endpoint. Handlers implement contracts.
   - `runtime`: env keys, auth mode and brand settings.
   - `db/db-d1`: D1 schema and migrations for activity logs.
   - `auth`, `db/db-auth`: Better Auth and its Postgres schema, from upstream. Unused at runtime under `AUTH_MODE=jwt`, but the worker still imports their types and helpers, so the build needs them.
   - `typescript-config`: shared tsconfig.
-- `worker/src/mcp/`: MCP server mounted at `/mcp` in `app.ts`. One file per area in `tools/`, shared result and error helpers in `format.ts`, shared option schemas (reused from `packages/types`) in `options.ts`.
+- `worker/src/mcp/`: MCP server mounted at `/mcp` in `app.ts`. One file per area in `tools/`, shared result and error helpers in `format.ts`, shared option schemas (reused from `worker/packages/types`) in `options.ts`.
 - `worker/src/firecrawl/`: Firecrawl v1 routes (`/v1/*`) and the browser code behind them. Plain Hono, not oRPC, so they are absent from the OpenAPI spec. `mcp/tools/browser.ts` calls `service.ts` directly. Needs the `BROWSER` binding.
 - `worker/openapi_orpc.yaml`: generated. Regenerate with `pnpm -C worker gen:openapi`; hand edits are overwritten.
 
 ## Add or change an endpoint
 
-1. Edit the schema in `packages/types`, then the contract in `packages/contracts/src`.
+1. Edit the schema in `worker/packages/types`, then the contract in `worker/packages/contracts/src`.
 2. Implement the handler in `worker/src/routers/<area>/`, then register it in `routers/index.ts`.
 3. `pnpm -C worker gen:openapi`.
 4. Done when `pnpm -C worker check` passes (typecheck plus `biome ci`) and the regenerated yaml diff shows the new route.
