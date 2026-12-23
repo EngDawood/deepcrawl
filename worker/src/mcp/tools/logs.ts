@@ -18,7 +18,7 @@ const requestIdSchema = z
   .string()
   .min(1)
   .describe(
-    'Request id of the log entry, from deepcrawl_list_logs ("id") or the "requestId" of a read or links result.',
+    'Request id of the log entry, from list_logs ("id") or the "requestId" of a read or links result.',
   );
 
 const maxCharsSchema = z
@@ -64,12 +64,12 @@ function logsToMarkdown(
 
 export function registerLogsTools(server: McpServer, client: DeepcrawlClient) {
   server.registerTool(
-    'deepcrawl_list_logs',
+    'list_logs',
     {
       title: 'List Activity Logs',
       description: `List past Deepcrawl requests (reads and link extractions), newest first, without their response payloads.
 
-Use this to find a request id, audit what was fetched, or review failures. Then fetch one entry with deepcrawl_get_log or its content with deepcrawl_export_log_response. ${LOGGING_NOTE}
+Use this to find a request id, audit what was fetched, or review failures. Then fetch one entry with get_log or its content with export_log_response. ${LOGGING_NOTE}
 
 Args:
   - limit (number, optional): Entries per page, 1-100. Default 20.
@@ -167,12 +167,12 @@ Returns: { logs: [...], meta: { limit, offset, hasMore, nextOffset } }. When has
   );
 
   server.registerTool(
-    'deepcrawl_get_log',
+    'get_log',
     {
       title: 'Get Activity Log Entry',
       description: `Fetch one past request, including the original request options and the response it produced.
 
-Use this after deepcrawl_list_logs to inspect a specific request or why it failed. For just the content (markdown or links), deepcrawl_export_log_response is lighter. ${LOGGING_NOTE}
+Use this after list_logs to inspect a specific request or why it failed. For just the content (markdown or links), export_log_response is lighter. ${LOGGING_NOTE}
 
 Args:
   - id (string): Request id of the log entry.
@@ -180,7 +180,7 @@ Args:
 
 Returns (JSON): the log entry: { id, path, success, requestOptions, requestTimestamp, response }.
 
-Errors: unknown id returns "No log with that id"; use deepcrawl_list_logs to find valid ids.`,
+Errors: unknown id returns "No log with that id"; use list_logs to find valid ids.`,
       inputSchema: { id: requestIdSchema, max_chars: maxCharsSchema },
       annotations: READ_ONLY_CLOSED_WORLD,
     },
@@ -191,7 +191,7 @@ Errors: unknown id returns "No log with that id"; use deepcrawl_list_logs to fin
           truncate(
             JSON.stringify(entry, null, 2),
             max_chars,
-            'Call again with a larger max_chars, or use deepcrawl_export_log_response for the content only',
+            'Call again with a larger max_chars, or use export_log_response for the content only',
           ),
         );
       } catch (error) {
@@ -201,7 +201,7 @@ Errors: unknown id returns "No log with that id"; use deepcrawl_list_logs to fin
   );
 
   server.registerTool(
-    'deepcrawl_export_log_response',
+    'export_log_response',
     {
       title: 'Export Logged Response',
       description: `Return the stored response of a past request in one format: its markdown, its links, or the full JSON.

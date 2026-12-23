@@ -36,12 +36,12 @@ function browserError(error: unknown) {
 /** Tools backed by a real browser (Cloudflare Browser Rendering). */
 export function registerBrowserTools(server: McpServer) {
   server.registerTool(
-    'deepcrawl_search_web',
+    'search_web',
     {
       title: 'Search the Web',
       description: `Search the web (Bing) and return the top results, each with its page content as markdown.
 
-Use this when you do not have a URL yet. To read one known page, use deepcrawl_read_url.
+Use this when you do not have a URL yet. To read one known page, use read_url.
 
 Args:
   - query (string): What to search for.
@@ -84,12 +84,12 @@ Returns (JSON): { results: [{ title, url, description, markdown? }] }. Pages tha
   );
 
   server.registerTool(
-    'deepcrawl_scrape_page',
+    'scrape_page',
     {
       title: 'Scrape Page in a Browser',
       description: `Open a page in a real browser, run its JavaScript, and return it as markdown, optionally with a screenshot.
 
-Slower than deepcrawl_read_url and uses browser quota. Try deepcrawl_read_url first; use this when it returns empty or incomplete content, or when you need a screenshot.
+Slower than read_url and uses browser quota. Try read_url first; use this when it returns empty or incomplete content, or when you need a screenshot.
 
 Args:
   - url (string): Full http(s) URL.
@@ -151,12 +151,12 @@ Returns: the page as markdown text, plus a PNG image when a screenshot is reques
   );
 
   server.registerTool(
-    'deepcrawl_map_site',
+    'map_site',
     {
       title: 'Map Site URLs',
       description: `List a site's URLs from its sitemap.xml plus the links on the given page.
 
-Use this to find pages across a whole site. For the links on one page with details, use deepcrawl_extract_links.
+Use this to find pages across a whole site. For the links on one page with details, use extract_links.
 
 Args:
   - url (string): Full http(s) URL of the site or page.

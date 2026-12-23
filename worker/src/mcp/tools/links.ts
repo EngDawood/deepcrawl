@@ -7,12 +7,12 @@ import { urlSchema } from './read';
 
 export function registerLinksTools(server: McpServer, client: DeepcrawlClient) {
   server.registerTool(
-    'deepcrawl_extract_links',
+    'extract_links',
     {
       title: 'Extract Links from URL',
       description: `Extract the links found on a web page, optionally as a site map tree.
 
-Use this to explore a site, find sub-pages, or collect URLs to read next. To read a page's content, use deepcrawl_read_url instead.
+Use this to explore a site, find sub-pages, or collect URLs to read next. To read a page's content, use read_url instead.
 
 Args:
   - url (string): Page to extract links from. A full URL or a bare domain.

@@ -21,12 +21,12 @@ export const urlSchema = z
 
 export function registerReadTools(server: McpServer, client: DeepcrawlClient) {
   server.registerTool(
-    'deepcrawl_read_url',
+    'read_url',
     {
       title: 'Read URL as Markdown',
       description: `Fetch a web page and return its main content as clean markdown (navigation, ads and boilerplate removed).
 
-Use this to read an article, documentation page, or any public page. To discover which pages a site links to, use deepcrawl_extract_links instead.
+Use this to read an article, documentation page, or any public page. To discover which pages a site links to, use extract_links instead.
 
 Args:
   - url (string): Page to fetch. A full URL or a bare domain.

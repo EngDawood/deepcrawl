@@ -17,7 +17,7 @@ export function createMcpServer(context: ORPCContext) {
     { name: 'deepcrawl-mcp-server', version: '0.0.1' },
     {
       instructions:
-        "Deepcrawl searches and reads the web. Use deepcrawl_search_web to find pages, deepcrawl_read_url for page content (fast, try it first), deepcrawl_scrape_page when a page needs JavaScript or a screenshot, deepcrawl_extract_links for the links on a page, deepcrawl_map_site to list a site's URLs, and the *_log tools to review past requests.",
+        "Deepcrawl searches and reads the web. Use search_web to find pages, read_url for page content (fast, try it first), scrape_page when a page needs JavaScript or a screenshot, extract_links for the links on a page, map_site to list a site's URLs, and the *_log tools to review past requests.",
     },
   );
 

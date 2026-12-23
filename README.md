@@ -28,7 +28,7 @@ Clients send `Authorization: Bearer <token>`, an HS256 JWT signed with that secr
 
 ## Firecrawl-compatible API
 
-`POST /v1/scrape`, `/v1/search` and `/v1/map` accept Firecrawl v1 requests and run in a real browser through Cloudflare Browser Rendering. Point a Firecrawl SDK at this worker and use a JWT as its API key. The same features are MCP tools at `/mcp`: `deepcrawl_scrape_page`, `deepcrawl_search_web`, `deepcrawl_map_site`.
+`POST /v1/scrape`, `/v1/search` and `/v1/map` accept Firecrawl v1 requests and run in a real browser through Cloudflare Browser Rendering. Point a Firecrawl SDK at this worker and use a JWT as its API key. The same features are MCP tools at `/mcp`: `scrape_page`, `search_web`, `map_site`.
 
 `/read` and `/links` use a plain fetch and no browser quota, so prefer them for pages that do not need JavaScript.
 

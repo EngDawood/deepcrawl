@@ -32,7 +32,7 @@ Commands live in `package.json` scripts. This file holds what they don't say.
 
 ## Add an MCP tool
 
-1. Register `deepcrawl_<verb>_<noun>` in `worker/src/mcp/tools/`, with a title, a description (args, returns, errors) and annotations. Call the oRPC router in-process through `client`, so auth, caching and logs match the HTTP API.
+1. Register `<verb>_<noun>` (no server prefix, clients add their own) in `worker/src/mcp/tools/`, with a title, a description (args, returns, errors) and annotations. Call the oRPC router in-process through `client`, so auth, caching and logs match the HTTP API.
 2. Add it to the server `instructions` in `mcp/server.ts`, saying when to prefer it over its neighbours.
 3. Add its row to `skills/deepcrawl-mcp/SKILL.md`, and any new route to `skills/deepcrawl-api/SKILL.md`.
 4. Done when `tools/list` on a local worker shows it and a `tools/call` returns real content.

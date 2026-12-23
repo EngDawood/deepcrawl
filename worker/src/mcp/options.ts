@@ -52,7 +52,7 @@ export const contentFlags = {
     .describe('Fetch and include sitemap.xml (beta). Default false.'),
 };
 
-/** Tree and link-extraction settings for deepcrawl_extract_links. */
+/** Tree and link-extraction settings for extract_links. */
 export const treeOptions = TreeOptionsSchema.describe(
   'Site tree settings. Only used when tree is true.',
 );

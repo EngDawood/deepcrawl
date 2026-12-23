@@ -71,7 +71,7 @@ function describeError(error: unknown): string {
     case 'RATE_LIMITED':
       return 'Rate limit exceeded. Wait a minute before calling this tool again.';
     case 'NOT_FOUND':
-      return 'No log with that id. List ids with deepcrawl_list_logs; logs are only kept when activity logging is enabled on the worker.';
+      return 'No log with that id. List ids with list_logs; logs are only kept when activity logging is enabled on the worker.';
     case 'READ_ERROR_RESPONSE':
       return `Could not read the page${detail ? `: ${detail}` : ''}. Check the URL is public and reachable, then retry.`;
     case 'LINKS_ERROR_RESPONSE':
