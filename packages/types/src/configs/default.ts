@@ -13,7 +13,7 @@ import type {
  * @note DON'T USE THIS IN TYPES OR OPTIONS
  * @description These are global configurations for the service.
  */
-export const _ENABLE_READ_CACHE = true as const;
+export const _ENABLE_READ_CACHE = false as const;
 export const _ENABLE_LINKS_CACHE = true as const;
 
 /* -------------------------- GLOBAL CONFIGS -------------------------- */
