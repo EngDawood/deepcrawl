@@ -6,6 +6,7 @@ Self-hosted [Deepcrawl](https://github.com/lumpinif/deepcrawl) API worker (`work
 
 - `worker`: the worker. Config is in `wrangler.jsonc` (D1 `DB_V0`, two KV namespaces, Browser Rendering `BROWSER`, `AUTH_MODE=jwt`).
 - `packages/*`: shared workspace packages the worker imports.
+- `skills/`: agent skills. `deepcrawl-mcp` for using the MCP tools, `deepcrawl-api` for calling the HTTP API, `deepcrawl-dev` for changing and deploying the code.
 
 ## Usage
 
@@ -14,7 +15,7 @@ pnpm install
 pnpm typecheck
 pnpm build     # dry-run bundle to worker/dist
 pnpm migrate   # apply D1 migrations (needs CLOUDFLARE_API_TOKEN)
-pnpm deploy
+pnpm run deploy
 ```
 
 `JWT_SECRET` is a Wrangler secret and is not stored in this repo:
